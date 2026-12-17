@@ -209,6 +209,7 @@ zip_keys:
   -
     - python
     - is_python_min
+    - python_check_max
   -
     - libarrow
     - libarrow_all
@@ -1072,11 +1073,19 @@ pythia8:
   - '8.312'
 python:
   # conda-forge supports only 3.14+ for win-arm64 and linux-riscv64
-  # part of a zip_keys: python, is_python_min
+  # part of a zip_keys: python, is_python_min, python_check_max
   - 3.11.* *_cpython   # [not ((win and arm64) or riscv64)]
   - 3.12.* *_cpython   # [not ((win and arm64) or riscv64)]
   - 3.13.* *_cp313     # [not ((win and arm64) or riscv64)]
   - 3.14.* *_cp314
+python_check_max:
+  # part of a zip keys: python, is_python_min, python_check_max
+  # bump to next minor version when we merge the annual
+  # python migration
+  - '3.14'             # [not ((win and arm64) or riscv64)]
+  - '3.14'             # [not ((win and arm64) or riscv64)]
+  - '3.14'             # [not ((win and arm64) or riscv64)]
+  - '3.14'
 python_impl:
   - cpython
 python_min:
@@ -1087,7 +1096,7 @@ python_min:
 is_freethreading:
   - false
 is_python_min:
-  # part of a zip_keys: python, is_python_min
+  # part of a zip_keys: python, is_python_min, python_check_max
   - true
   - false              # [not ((win and arm64) or riscv64)]
   - false              # [not ((win and arm64) or riscv64)]
